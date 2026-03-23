@@ -1,0 +1,78 @@
+<div class="configuration-container">
+  <header class="header">
+    <div class="header-content">
+      <button (click)="goBack()" class="back-btn">← Back</button>
+      <h1>Configuration - User & Group Management</h1>
+      <button (click)="toggleApiKeyDetails()" class="api-key-btn">
+        🔑 API Key Info
+      </button>
+      <button (click)="toggleProfileTest()" class="test-profile-btn">
+        🧪 Test /api/profile
+      </button>
+    </div>
+  </header>
+
+  <!-- API Key Details Section -->
+  <div *ngIf="showApiKeyDetails" class="api-key-details">
+    <div class="api-key-card">
+      <h3>API Key Information</h3>
+      <div class="api-key-info">
+        <!-- User Info -->
+        <div *ngIf="userInfo" class="user-section">
+          <h4>User Information</h4>
+          <p>
+            <strong>Name:</strong>
+            {{ userInfo.firstName }} {{ userInfo.lastName }}
+          </p>
+          <p><strong>Email:</strong> {{ userInfo.email }}</p>
+          <p><strong>Role:</strong> {{ userInfo.role }}</p>
+        </div>
+
+        <!-- API Key Status -->
+        <div class="api-key-section">
+          <h4>API Key Status</h4>
+          <p>
+            <strong>Status:</strong>
+            <span [class.authenticated]="isApiKeyPresent">
+              {{ isApiKeyPresent ? "✓ Valid" : "✗ Not Set" }}
+            </span>
+          </p>
+          <p *ngIf="isApiKeyPresent">
+            <strong>Length:</strong> {{ apiKeyLength }} characters
+          </p>
+          <p *ngIf="isApiKeyPresent">
+            <strong>Preview:</strong> {{ apiKeyMasked }}
+          </p>
+        </div>
+      </div>
+      <button (click)="toggleApiKeyDetails()" class="close-btn">Close</button>
+    </div>
+  </div>
+
+  <!-- Profile Test Section -->
+  <div *ngIf="showProfileTest" class="profile-test-section">
+    <div class="profile-test-card">
+      <h3>Test /api/profile Endpoint</h3>
+      <button
+        (click)="testProfileEndpoint()"
+        [disabled]="profileTestLoading"
+        class="run-test-btn"
+      >
+        {{ profileTestLoading ? "Testing..." : "Run Test" }}
+      </button>
+
+      <div *ngIf="profileTestResult" class="test-result success">
+        <strong>✓ Success</strong>
+        <pre>{{ profileTestResult | json }}</pre>
+      </div>
+
+      <div *ngIf="profileTestError" class="test-result error">
+        <strong>✗ Error:</strong> {{ profileTestError }}
+      </div>
+
+      <button (click)="toggleProfileTest()" class="close-btn">Close</button>
+    </div>
+  </div>
+
+  <main class="content"></main>
+</div>

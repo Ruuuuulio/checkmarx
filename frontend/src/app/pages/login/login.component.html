@@ -1,0 +1,29 @@
+<div class="login-container">
+  <div class="login-card">
+    <h1>Checkmarx Report Viewer</h1>
+    <p class="subtitle">Enter your API Key to continue</p>
+
+    <form (ngSubmit)="onLogin()">
+      <div class="form-group">
+        <label for="apiKey">API Key:</label>
+        <input
+          type="password"
+          id="apiKey"
+          [(ngModel)]="apiKey"
+          name="apiKey"
+          placeholder="Enter your Checkmarx API Key"
+          [disabled]="isLoading"
+          required
+        />
+      </div>
+
+      <button type="submit" [disabled]="isLoading" class="login-btn">
+        {{ isLoading ? "Logging in..." : "Login" }}
+      </button>
+    </form>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+  </div>
+</div>

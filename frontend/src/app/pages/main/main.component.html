@@ -1,0 +1,131 @@
+<div class="main-container">
+  <header class="header">
+    <div class="header-content">
+      <h1>Checkmarx Report Viewer</h1>
+      <div class="header-actions">
+        <button (click)="navigateToConfiguration()" class="nav-btn">
+          Configuration
+        </button>
+        <button (click)="logout()" class="logout-btn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="scans-section">
+      <h2>Recent Scans (Last 10)</h2>
+      <div class="scans-selector">
+        <select
+          [(ngModel)]="selectedScanId"
+          (change)="onScanSelected(selectedScanId!)"
+          [disabled]="isLoading"
+          class="scan-dropdown"
+        >
+          <option *ngFor="let scan of scans" [value]="scan.id">
+            {{ scan.projectName }} - {{ scan.branchName }} ({{ scan.status }}) -
+            {{ scan.createdDate | slice: 0 : 10 }}
+          </option>
+        </select>
+        <button
+          (click)="loadScans()"
+          class="refresh-btn"
+          [disabled]="isLoading"
+        >
+          {{ isLoading ? "Loading..." : "Refresh" }}
+        </button>
+      </div>
+    </div>
+
+    <div class="filters-section">
+      <h2>Filters</h2>
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label for="projectName">Project Name (optional):</label>
+          <input
+            type="text"
+            id="projectName"
+            [(ngModel)]="projectNameFilter"
+            placeholder="Enter project name"
+          />
+        </div>
+
+        <div class="filter-group">
+          <label for="branchName">Branch Name (optional):</label>
+          <input
+            type="text"
+            id="branchName"
+            [(ngModel)]="branchNameFilter"
+            placeholder="Enter branch name"
+          />
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <button (click)="onFilter()" class="filter-btn" [disabled]="isLoading">
+          {{ isLoading ? "Loading..." : "Apply Filters" }}
+        </button>
+        <button
+          (click)="clearFilters()"
+          class="clear-btn"
+          [disabled]="isLoading"
+        >
+          Clear Filters
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div class="reports-section">
+      <h2>Reports</h2>
+      <div class="table-wrapper">
+        <table class="reports-table">
+          <thead>
+            <tr>
+              <th>Project Name</th>
+              <th>Branch Name</th>
+              <th>Severity</th>
+              <th>Type</th>
+              <th>Count</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="!isLoading && reports.length === 0">
+              <td colspan="6" class="no-data">No reports found</td>
+            </tr>
+            <tr
+              *ngFor="let report of reports"
+              [ngClass]="'severity-' + report.severity.toLowerCase()"
+            >
+              <td>{{ report.projectName }}</td>
+              <td>{{ report.branchName }}</td>
+              <td>
+                <span
+                  class="severity-badge"
+                  [ngClass]="'badge-' + report.severity.toLowerCase()"
+                >
+                  {{ report.severity }}
+                </span>
+              </td>
+              <td>{{ report.type }}</td>
+              <td class="center">{{ report.count }}</td>
+              <td class="center">
+                <span
+                  class="status-badge"
+                  [ngClass]="'status-' + report.status.toLowerCase()"
+                >
+                  {{ report.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="isLoading" class="loading">Loading reports...</div>
+    </div>
+  </main>
+</div>
